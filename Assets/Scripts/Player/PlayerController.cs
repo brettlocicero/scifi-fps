@@ -9,10 +9,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpHeight = 1.2f;
     [SerializeField] float gravity = -20f;
     [SerializeField] float lookSensitivity = 0.1f;
+    [SerializeField] float recoilSnap = 20f;
+    [SerializeField] float recoilReturn = 6f;
 
     CharacterController controller;
     float verticalVelocity;
     float pitch;
+
+    Vector2 recoilTarget;
+    Vector2 recoilCurrent;
 
     void Awake()
     {
@@ -28,11 +33,27 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        Vector2 look = Mouse.current.delta.ReadValue() * lookSensitivity;
+        Vector2 look = Mouse.current.delta.ReadValue() * lookSensitivity + UpdateRecoil();
 
         pitch = Mathf.Clamp(pitch - look.y, -89f, 89f);
         cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         transform.Rotate(0f, look.x, 0f);
+    }
+
+    public void AddRecoil(Vector2 kick)
+    {
+        recoilTarget += kick;
+    }
+
+    Vector2 UpdateRecoil()
+    {
+        recoilTarget = Vector2.Lerp(recoilTarget, Vector2.zero, recoilReturn * Time.deltaTime);
+
+        Vector2 next = Vector2.Lerp(recoilCurrent, recoilTarget, recoilSnap * Time.deltaTime);
+        Vector2 delta = next - recoilCurrent;
+        recoilCurrent = next;
+
+        return delta;
     }
 
     void Move()

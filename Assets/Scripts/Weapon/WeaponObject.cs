@@ -13,19 +13,28 @@ public class WeaponObject : MonoBehaviour
     [Header("VFX")]
     [SerializeField] ParticleSystem fireParticles;
     [SerializeField] GameObject bulletHole;
-    [SerializeField] CinemachineImpulseSource impulse;
 
     float nextFireTime;
+    CinemachineImpulseSource impulse;
+    PlayerController playerController;
     CharacterController controller;
     AudioSource audioSource;
     LineRenderer tracer;
 
     void Start()
     {
+        InitReferences();
+        tracer.enabled = false;
+    }
+
+    void InitReferences()
+    {
+        impulse = GetComponent<CinemachineImpulseSource>();
+        playerController = GetComponentInParent<PlayerController>();
         controller = GetComponentInParent<CharacterController>();
         audioSource = GetComponent<AudioSource>();
         tracer = GetComponent<LineRenderer>();
-        tracer.enabled = false;
+
     }
 
     void Update()
@@ -72,13 +81,15 @@ public class WeaponObject : MonoBehaviour
             end = hit.point;
         }
 
+        playerController.AddRecoil(new Vector2(Random.Range(-0.5f, 0.5f), 1f) * weapon.recoil);
+
         PlayTracer(end);
         PlayFireVFX();
     }
 
     void PlayFireVFX()
     {
-        Vector3 kick = new Vector3(0f, 0f, -0.2f);
+        Vector3 kick = new Vector3(0f, 0f, -0.1f);
         impulse.GenerateImpulseWithVelocity(kick * weapon.recoil);
 
         animation.Play(weapon.attackAnimation.name);
