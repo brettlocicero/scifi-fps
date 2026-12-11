@@ -89,7 +89,7 @@ public class WeaponObject : MonoBehaviour
 
     void PlayFireVFX()
     {
-        Vector3 kick = new Vector3(0f, 0f, -0.1f);
+        Vector3 kick = new Vector3(0f, 0f, -0.05f);
         impulse.GenerateImpulseWithVelocity(kick * weapon.recoil);
 
         animation.Play(weapon.attackAnimation.name);

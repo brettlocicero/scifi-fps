@@ -11,8 +11,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float lookSensitivity = 0.1f;
     [SerializeField] float recoilSnap = 20f;
     [SerializeField] float recoilReturn = 6f;
+    [SerializeField] float airAcceleration = 10f;
 
     CharacterController controller;
+    Vector3 horizontalVelocity;
     float verticalVelocity;
     float pitch;
 
@@ -61,15 +63,22 @@ public class PlayerController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
 
         Vector3 input = new Vector3(keyboard.dKey.ReadValue() - keyboard.aKey.ReadValue(), 0f, keyboard.wKey.ReadValue() - keyboard.sKey.ReadValue());
+        Vector3 target = transform.TransformDirection(Vector3.ClampMagnitude(input, 1f)) * moveSpeed;
 
         verticalVelocity += gravity * Time.deltaTime;
 
         if (controller.isGrounded)
         {
+            horizontalVelocity = target;
             verticalVelocity = keyboard.spaceKey.isPressed ? Mathf.Sqrt(jumpHeight * -2f * gravity) : -2f;
         }
 
-        Vector3 velocity = transform.TransformDirection(Vector3.ClampMagnitude(input, 1f)) * moveSpeed;
+        else
+        {
+            horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, target, airAcceleration * Time.deltaTime);
+        }
+
+        Vector3 velocity = horizontalVelocity;
         velocity.y = verticalVelocity;
 
         controller.Move(velocity * Time.deltaTime);
