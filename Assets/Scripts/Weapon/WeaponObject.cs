@@ -5,25 +5,39 @@ public class WeaponObject : MonoBehaviour
     [Header("References")]
     [SerializeField] WeaponSO weapon;
     [SerializeField] Transform aim;
+    [SerializeField] Transform muzzle;
     [SerializeField] CharacterController controller;
     [SerializeField] Animator animator;
     [SerializeField] Animation animation;
 
     [Header("VFX")]
     [SerializeField] ParticleSystem fireParticles;
+    [SerializeField] GameObject bulletHole;
+    [SerializeField] float tracerDuration = 0.05f;
 
     float nextFireTime;
     AudioSource audioSource;
+    LineRenderer tracer;
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        tracer = GetComponent<LineRenderer>();
+        tracer.enabled = false;
     }
 
     void Update()
     {
         HandleFire();
         HandleAnimation();
+    }
+    
+    void LateUpdate()
+    {
+        if (tracer.enabled)
+        {
+            tracer.SetPosition(0, muzzle.position);
+        }
     }
 
     void HandleFire()
@@ -47,11 +61,16 @@ public class WeaponObject : MonoBehaviour
         Vector2 spread = (1f - weapon.accuracy) * weapon.maxSpread * Random.insideUnitCircle;
         Vector3 direction = aim.rotation * Quaternion.Euler(spread.y, spread.x, 0f) * Vector3.forward;
 
+        Vector3 end = aim.position + direction * weapon.range;
+
         if (Physics.Raycast(aim.position, direction, out RaycastHit hit, weapon.range))
         {
             // target.TakeDamage(weapon.damage);
+            SpawnBulletHole(hit);
+            end = hit.point;
         }
 
+        PlayTracer(end);
         PlayFireVFX();
     }
 
@@ -65,6 +84,28 @@ public class WeaponObject : MonoBehaviour
             audioSource.pitch = Random.Range(0.95f, 1.05f);
             audioSource.PlayOneShot(weapon.attackSound);
         }
+    }
+
+    void SpawnBulletHole(RaycastHit hit)
+    {
+        Quaternion rotation = Quaternion.LookRotation(-hit.normal);
+        GameObject hole = Instantiate(bulletHole, hit.point + hit.normal * 0.01f, rotation);
+
+        Destroy(hole, 10f);
+    }
+
+    void PlayTracer(Vector3 end)
+    {
+        tracer.SetPosition(1, end);
+        tracer.enabled = true;
+
+        CancelInvoke(nameof(HideTracer));
+        Invoke(nameof(HideTracer), tracerDuration);
+    }
+
+    void HideTracer()
+    {
+        tracer.enabled = false;
     }
 
     void HandleAnimation()
