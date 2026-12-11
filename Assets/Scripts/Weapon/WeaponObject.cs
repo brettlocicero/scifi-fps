@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class WeaponObject : MonoBehaviour
@@ -6,21 +7,22 @@ public class WeaponObject : MonoBehaviour
     [SerializeField] WeaponSO weapon;
     [SerializeField] Transform aim;
     [SerializeField] Transform muzzle;
-    [SerializeField] CharacterController controller;
     [SerializeField] Animator animator;
     [SerializeField] Animation animation;
 
     [Header("VFX")]
     [SerializeField] ParticleSystem fireParticles;
     [SerializeField] GameObject bulletHole;
-    [SerializeField] float tracerDuration = 0.05f;
+    [SerializeField] CinemachineImpulseSource impulse;
 
     float nextFireTime;
+    CharacterController controller;
     AudioSource audioSource;
     LineRenderer tracer;
 
     void Start()
     {
+        controller = GetComponentInParent<CharacterController>();
         audioSource = GetComponent<AudioSource>();
         tracer = GetComponent<LineRenderer>();
         tracer.enabled = false;
@@ -76,9 +78,12 @@ public class WeaponObject : MonoBehaviour
 
     void PlayFireVFX()
     {
+        Vector3 kick = new Vector3(0f, 0f, -0.2f);
+        impulse.GenerateImpulseWithVelocity(kick * weapon.recoil);
+
         animation.Play(weapon.attackAnimation.name);
         if (fireParticles) fireParticles.Play();
-        
+
         if (weapon.attackSound)
         {
             audioSource.pitch = Random.Range(0.95f, 1.05f);
@@ -100,7 +105,7 @@ public class WeaponObject : MonoBehaviour
         tracer.enabled = true;
 
         CancelInvoke(nameof(HideTracer));
-        Invoke(nameof(HideTracer), tracerDuration);
+        Invoke(nameof(HideTracer), 0.05f);
     }
 
     void HideTracer()
@@ -112,6 +117,8 @@ public class WeaponObject : MonoBehaviour
     {
         float speedDamping = 0.1f;
         float speed = Vector3.ProjectOnPlane(controller.velocity, Vector3.up).magnitude;
-        animator.SetFloat("Speed", Mathf.Clamp01(speed), speedDamping, Time.deltaTime);
+        float target = controller.isGrounded ? Mathf.Clamp01(speed) : 0f;
+
+        animator.SetFloat("Speed", target, speedDamping, Time.deltaTime);
     }
 }
