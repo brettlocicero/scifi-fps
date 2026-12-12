@@ -13,6 +13,7 @@ public class RegionSO : ScriptableObject
     [Header("Settings")]
     public int roomCount = 10;
     public Vector2 hallwayLength = new(16f, 48f);
+    [Range(0f, 1f)] public float directChance = 0.25f;
 
     public GameObject GenerateRegionFloor(int floorLevel)
     {
@@ -41,30 +42,38 @@ public class RegionSO : ScriptableObject
     bool TryConnect(Transform floor, List<Transform> openSockets, List<Bounds> placed)
     {
         Transform socket = openSockets[Random.Range(0, openSockets.Count)];
-        RoomObject hall = Instantiate(hallway, floor);
+        RoomObject hall = Random.value < directChance ? null : Instantiate(hallway, floor);
         RoomObject room = Instantiate(rooms[Random.Range(0, rooms.Length)], floor);
         Transform entry = room.sockets[Random.Range(0, room.sockets.Length)];
+        Transform end = socket;
 
-        Stretch(hall, Mathf.Round(Random.Range(hallwayLength.x, hallwayLength.y) / 4f) * 4f);
-        Align(hall, hall.sockets[0], socket);
-        Align(room, entry, hall.sockets[1]);
+        if (hall)
+        {
+            Stretch(hall, Random.Range(hallwayLength.x, hallwayLength.y));
+            Align(hall, hall.sockets[0], socket);
+            end = hall.sockets[1];
+        }
+
+        Align(room, entry, end);
 
         // A dead end is only allowed while other sockets are still open, so the floor can't stall
-        bool fits = openSockets.Count + room.sockets.Length > 2 && Fits(hall, placed) && Fits(room, placed);
+        bool fits = openSockets.Count + room.sockets.Length > 2 && (!hall || Fits(hall, placed)) && Fits(room, placed);
 
         if (fits)
         {
             openSockets.Remove(socket);
             openSockets.AddRange(room.sockets);
             openSockets.Remove(entry);
-            placed.Add(hall.GetBounds());
             placed.Add(room.GetBounds());
+
+            if (hall) placed.Add(hall.GetBounds());
         }
 
         else
         {
-            Destroy(hall.gameObject);
             Destroy(room.gameObject);
+
+            if (hall) Destroy(hall.gameObject);
         }
 
         return fits;
