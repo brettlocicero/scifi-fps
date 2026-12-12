@@ -9,6 +9,10 @@ public class WeaponSO : ScriptableObject
     public float fireRate = 1f;
     public float range = 100f;
 
+    [Header("Ammo")]
+    public int maxAmmo = 20;
+    public float reloadTime = 1f;
+
     [Header("Accuracy")]
     [Range(0f, 1f)] public float accuracy = 0.9f;
     public float recoil = 1f;

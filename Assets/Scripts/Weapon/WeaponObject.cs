@@ -1,3 +1,5 @@
+using DG.Tweening;
+using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -14,7 +16,14 @@ public class WeaponObject : MonoBehaviour
     [SerializeField] ParticleSystem fireParticles;
     [SerializeField] GameObject bulletHole;
 
+    [Header("Reload")]
+    [SerializeField] TextMeshProUGUI reloadText;
+    [SerializeField] float reloadDrop = 0.3f;
+
     float nextFireTime;
+    float startY;
+    int ammo;
+    bool reloading;
     CinemachineImpulseSource impulse;
     PlayerController playerController;
     CharacterController controller;
@@ -25,6 +34,11 @@ public class WeaponObject : MonoBehaviour
     {
         InitReferences();
         tracer.enabled = false;
+
+        ammo = weapon.maxAmmo;
+        startY = transform.localPosition.y;
+
+        UpdateAmmoText();
     }
 
     void InitReferences()
@@ -34,15 +48,15 @@ public class WeaponObject : MonoBehaviour
         controller = GetComponentInParent<CharacterController>();
         audioSource = GetComponent<AudioSource>();
         tracer = GetComponent<LineRenderer>();
-
     }
 
     void Update()
     {
         HandleFire();
+        HandleReload();
         HandleAnimation();
     }
-    
+
     void LateUpdate()
     {
         if (tracer.enabled)
@@ -53,20 +67,54 @@ public class WeaponObject : MonoBehaviour
 
     void HandleFire()
     {
-        bool wantsToFire = weapon.automatic ? 
-            InputManager.Actions.Player.Attack.IsPressed() : 
+        bool wantsToFire = weapon.automatic ?
+            InputManager.Actions.Player.Attack.IsPressed() :
             InputManager.Actions.Player.Attack.WasPressedThisFrame();
 
-        if (wantsToFire && Time.time >= nextFireTime)
+        bool canFire = !reloading && Time.time >= nextFireTime;
+
+        if (wantsToFire && canFire)
         {
             Fire();
         }
+    }
+
+    void HandleReload()
+    {
+        bool wantsToReload = InputManager.Actions.Player.Reload.WasPressedThisFrame();
+        bool canReload = !reloading && ammo < weapon.maxAmmo;
+
+        if (wantsToReload && canReload)
+        {
+            Reload();
+        }
+    }
+
+    void Reload()
+    {
+        reloading = true;
+
+        float half = weapon.reloadTime / 2f;
+
+        DOTween.Sequence()
+            .Append(transform.DOLocalMoveY(startY - reloadDrop, half).SetEase(Ease.OutQuad))
+            .Append(transform.DOLocalMoveY(startY, half).SetEase(Ease.InQuad))
+            .OnComplete(FinishReload)
+            .SetLink(gameObject);
+    }
+
+    void FinishReload()
+    {
+        ammo = weapon.maxAmmo;
+        reloading = false;
+        UpdateAmmoText();
     }
 
     void Fire()
     {
         animation.Rewind();
 
+        ammo--;
         nextFireTime = Time.time + weapon.fireRate;
 
         Vector2 spread = (1f - weapon.accuracy) * weapon.maxSpread * Random.insideUnitCircle;
@@ -85,6 +133,13 @@ public class WeaponObject : MonoBehaviour
 
         PlayTracer(end);
         PlayFireVFX();
+        UpdateAmmoText();
+
+        // If we want auto reload?
+        if (ammo <= 0)
+        {
+            Reload();
+        }
     }
 
     void PlayFireVFX()
@@ -131,5 +186,10 @@ public class WeaponObject : MonoBehaviour
         float target = controller.isGrounded ? Mathf.Clamp01(speed) : 0f;
 
         animator.SetFloat("Speed", target, speedDamping, Time.deltaTime);
+    }
+
+    void UpdateAmmoText()
+    {
+        reloadText.text = ammo + " / "  + weapon.maxAmmo;
     }
 }
