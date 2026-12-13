@@ -20,5 +20,7 @@ MonoBehaviour:
   - {fileID: 4666846977418064819, guid: d0816fcbbda7c29419b118c4963d02a5, type: 3}
   - {fileID: 6670356815855702446, guid: 4742f38afef77e24fbf7929695f8aecb, type: 3}
   hallway: {fileID: 4975275468584845741, guid: 7cb17c5238a286e459fef6c37311682d, type: 3}
+  entranceRoom: {fileID: 7106375520313805260, guid: c23d3e6549bdabf4b868ed2981e2ccf4, type: 3}
   roomCount: 10
   hallwayLength: {x: 8, y: 24}
+  directChance: 0.25

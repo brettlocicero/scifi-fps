@@ -9,6 +9,7 @@ public class RegionSO : ScriptableObject
     [Header("")]
     public RoomObject[] rooms;
     public RoomObject hallway;
+    public RoomObject entranceRoom;
 
     [Header("Settings")]
     public int roomCount = 10;
@@ -21,29 +22,53 @@ public class RegionSO : ScriptableObject
         List<Transform> openSockets = new();
         List<Bounds> placed = new();
 
-        RoomObject first = Instantiate(rooms[Random.Range(0, rooms.Length)], floor);
-        openSockets.AddRange(first.sockets);
-        placed.Add(first.GetBounds());
+        RoomObject entrance = Instantiate(entranceRoom, floor);
+        entrance.name = "Entrance";
+        openSockets.AddRange(entrance.sockets);
+        placed.Add(entrance.GetBounds());
 
+        // The entrance and the exit both count towards roomCount
         int roomsPlaced = 1;
         int attempts = roomCount * 20;
 
-        while (roomsPlaced < roomCount && openSockets.Count > 0 && attempts-- > 0)
+        while (roomsPlaced < roomCount - 1 && openSockets.Count > 0 && attempts-- > 0)
         {
-            if (TryConnect(floor, openSockets, placed))
+            RoomObject prefab = rooms[Random.Range(0, rooms.Length)];
+            Transform socket = openSockets[Random.Range(0, openSockets.Count)];
+
+            // A dead end is only allowed while other sockets are still open, so the floor can't stall
+            if (openSockets.Count + prefab.sockets.Length > 2 && TryConnect(floor, socket, prefab, openSockets, placed, out _))
             {
                 roomsPlaced++;
             }
         }
 
+        PlaceExit(floor, entrance.transform.position, openSockets, placed);
+
         return floor.gameObject;
     }
 
-    bool TryConnect(Transform floor, List<Transform> openSockets, List<Bounds> placed)
+    // Tries the open sockets furthest from the entrance first
+    void PlaceExit(Transform floor, Vector3 start, List<Transform> openSockets, List<Bounds> placed)
     {
-        Transform socket = openSockets[Random.Range(0, openSockets.Count)];
+        openSockets.Sort((a, b) => Vector3.Distance(b.position, start).CompareTo(Vector3.Distance(a.position, start)));
+
+        foreach (Transform socket in openSockets.ToArray())
+        {
+            if (TryConnect(floor, socket, entranceRoom, openSockets, placed, out RoomObject exit))
+            {
+                exit.name = "Exit";
+                return;
+            }
+        }
+
+        Debug.LogWarning("Could not place an exit");
+    }
+
+    bool TryConnect(Transform floor, Transform socket, RoomObject prefab, List<Transform> openSockets, List<Bounds> placed, out RoomObject room)
+    {
         RoomObject hall = Random.value < directChance ? null : Instantiate(hallway, floor);
-        RoomObject room = Instantiate(rooms[Random.Range(0, rooms.Length)], floor);
+        room = Instantiate(prefab, floor);
         Transform entry = room.sockets[Random.Range(0, room.sockets.Length)];
         Transform end = socket;
 
@@ -56,8 +81,7 @@ public class RegionSO : ScriptableObject
 
         Align(room, entry, end);
 
-        // A dead end is only allowed while other sockets are still open, so the floor can't stall
-        bool fits = openSockets.Count + room.sockets.Length > 2 && (!hall || Fits(hall, placed)) && Fits(room, placed);
+        bool fits = (!hall || Fits(hall, placed)) && Fits(room, placed);
 
         if (fits)
         {
