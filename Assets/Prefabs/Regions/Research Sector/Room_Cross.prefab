@@ -231,8 +231,8 @@ GameObject:
   - component: {fileID: 5560918562691575344}
   - component: {fileID: 2470166234625572683}
   - component: {fileID: 8667476319748658205}
-  - component: {fileID: 9023415039087500256}
   - component: {fileID: 3548030850036810500}
+  - component: {fileID: 9023415039087500256}
   m_Layer: 0
   m_Name: Room_Cross
   m_TagString: Untagged
@@ -317,6 +317,23 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3548030850036810500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6789125279002355470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
+  sockets:
+  - {fileID: 4517796337498882404}
+  - {fileID: 7483681103520393326}
+  - {fileID: 5901548569490088173}
+  - {fileID: 2195015201684256025}
 --- !u!64 &9023415039087500256
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -339,23 +356,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5246034112340467452, guid: 00a8431b74a17ed40b9f4e5d7faed270, type: 3}
---- !u!114 &3548030850036810500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6789125279002355470}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
-  sockets:
-  - {fileID: 4517796337498882404}
-  - {fileID: 7483681103520393326}
-  - {fileID: 5901548569490088173}
-  - {fileID: 2195015201684256025}
 --- !u!1 &8408301311652771623
 GameObject:
   m_ObjectHideFlags: 0
