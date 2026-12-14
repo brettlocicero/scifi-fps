@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionSO
   regionName: Research Sector
   rooms:
-  - {fileID: 3169022411692861690, guid: 0bb91a1127bbd8744a01aaf68d1edb57, type: 3}
-  - {fileID: 3548030850036810500, guid: 56a99c3b84cf6cb41b8e1e7d25a20e48, type: 3}
-  - {fileID: 145320457661925287, guid: 33b892e6e3ba9b145b00485a51b3cae8, type: 3}
-  - {fileID: 4666846977418064819, guid: d0816fcbbda7c29419b118c4963d02a5, type: 3}
-  - {fileID: 6670356815855702446, guid: 4742f38afef77e24fbf7929695f8aecb, type: 3}
-  hallway: {fileID: 4975275468584845741, guid: 7cb17c5238a286e459fef6c37311682d, type: 3}
-  entranceRoom: {fileID: 7106375520313805260, guid: c23d3e6549bdabf4b868ed2981e2ccf4, type: 3}
+  - {fileID: 4548352630440652178, guid: caca38c5c2ea7e94f81de48cc0a8a25f, type: 3}
+  - {fileID: 4734803992040473636, guid: 8eadc960eb83285459a5d3a2aad1080e, type: 3}
+  - {fileID: 8035257958496642117, guid: d4d7e8d6774bf51428d6d811c042c60a, type: 3}
+  - {fileID: 2983045554733712242, guid: 5443012b967cfda47bd15cbb2e9371d7, type: 3}
+  - {fileID: 2234577291981979126, guid: 9999c3d415f2d4a489385d6b385d1a7e, type: 3}
+  hallway: {fileID: 8128138704827594993, guid: 77d92fbe996b332449bdb47d0bc895fc, type: 3}
+  entranceRoom: {fileID: 3458412581401955550, guid: 5433dbb71603c69418dead419d6ec5b2, type: 3}
   roomCount: 10
   hallwayLength: {x: 8, y: 24}
   directChance: 0.25
