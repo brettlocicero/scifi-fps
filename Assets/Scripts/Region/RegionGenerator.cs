@@ -1,4 +1,6 @@
 using UnityEngine;
+using Unity.AI.Navigation;
+using UnityEngine.AI;
 
 public class RegionGenerator : MonoBehaviour
 {
@@ -33,5 +35,10 @@ public class RegionGenerator : MonoBehaviour
         if (floor) Destroy(floor);
 
         floor = region.GenerateRegionFloor(floorLevel);
+
+        NavMeshSurface surface = floor.AddComponent<NavMeshSurface>();
+        surface.collectObjects = CollectObjects.Children;
+        surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+        surface.BuildNavMesh();
     }
 }
