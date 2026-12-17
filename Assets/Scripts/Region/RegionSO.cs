@@ -20,12 +20,12 @@ public class RegionSO : ScriptableObject
     {
         Transform floor = new GameObject($"Floor {floorLevel}").transform;
         List<Transform> openSockets = new();
-        List<Bounds> placed = new();
+        List<RoomObject> placed = new();
 
         RoomObject entrance = Instantiate(entranceRoom, floor);
         entrance.name = "Entrance";
         openSockets.AddRange(entrance.sockets);
-        placed.Add(entrance.GetBounds());
+        placed.Add(entrance);
 
         // The entrance and the exit both count towards roomCount
         int roomsPlaced = 1;
@@ -49,7 +49,7 @@ public class RegionSO : ScriptableObject
     }
 
     // Tries the open sockets furthest from the entrance first
-    void PlaceExit(Transform floor, Vector3 start, List<Transform> openSockets, List<Bounds> placed)
+    void PlaceExit(Transform floor, Vector3 start, List<Transform> openSockets, List<RoomObject> placed)
     {
         openSockets.Sort((a, b) => Vector3.Distance(b.position, start).CompareTo(Vector3.Distance(a.position, start)));
 
@@ -65,9 +65,10 @@ public class RegionSO : ScriptableObject
         Debug.LogWarning("Could not place an exit");
     }
 
-    bool TryConnect(Transform floor, Transform socket, RoomObject prefab, List<Transform> openSockets, List<Bounds> placed, out RoomObject room)
+    bool TryConnect(Transform floor, Transform socket, RoomObject prefab, List<Transform> openSockets, List<RoomObject> placed, out RoomObject room)
     {
-        RoomObject hall = Random.value < directChance ? null : Instantiate(hallway, floor);
+        RoomObject owner = socket.GetComponentInParent<RoomObject>();
+        RoomObject hall = Random.Range(0f, 1f) < directChance ? null : Instantiate(hallway, floor);
         room = Instantiate(prefab, floor);
         Transform entry = room.sockets[Random.Range(0, room.sockets.Length)];
         Transform end = socket;
@@ -81,16 +82,16 @@ public class RegionSO : ScriptableObject
 
         Align(room, entry, end);
 
-        bool fits = (!hall || Fits(hall, placed)) && Fits(room, placed);
+        bool fits = (!hall || Fits(hall, placed, owner)) && Fits(room, placed, hall ? hall : owner);
 
         if (fits)
         {
             openSockets.Remove(socket);
             openSockets.AddRange(room.sockets);
             openSockets.Remove(entry);
-            placed.Add(room.GetBounds());
+            placed.Add(room);
 
-            if (hall) placed.Add(hall.GetBounds());
+            if (hall) placed.Add(hall);
         }
 
         else
@@ -122,11 +123,12 @@ public class RegionSO : ScriptableObject
         piece.transform.position += target.position - socket.position;
     }
 
-    static bool Fits(RoomObject piece, List<Bounds> placed)
+    // The piece it is attached to is skipped, because attached bounds always touch (and overlap on round rooms)
+    static bool Fits(RoomObject piece, List<RoomObject> placed, RoomObject neighbour)
     {
         Bounds bounds = piece.GetBounds();
         bounds.Expand(-0.5f);
 
-        return !placed.Exists(other => bounds.Intersects(other));
+        return !placed.Exists(other => other != neighbour && bounds.Intersects(other.GetBounds()));
     }
 }

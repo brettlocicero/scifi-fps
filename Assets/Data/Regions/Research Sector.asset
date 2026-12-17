@@ -15,15 +15,15 @@ MonoBehaviour:
   regionName: Research Sector
   rooms:
   - {fileID: 4548352630440652178, guid: caca38c5c2ea7e94f81de48cc0a8a25f, type: 3}
+  - {fileID: 236943814559229968, guid: 4ca3a1337542e6048b210b6965580d91, type: 3}
+  - {fileID: 8171907971085158981, guid: d987574c854540a4f973439313b6cd1f, type: 3}
   - {fileID: 4734803992040473636, guid: 8eadc960eb83285459a5d3a2aad1080e, type: 3}
   - {fileID: 8035257958496642117, guid: d4d7e8d6774bf51428d6d811c042c60a, type: 3}
   - {fileID: 2983045554733712242, guid: 5443012b967cfda47bd15cbb2e9371d7, type: 3}
-  - {fileID: 2234577291981979126, guid: 9999c3d415f2d4a489385d6b385d1a7e, type: 3}
   - {fileID: 5124374019384774744, guid: 1f03e3225fe3da94cbd380381dc30e56, type: 3}
-  - {fileID: 8171907971085158981, guid: d987574c854540a4f973439313b6cd1f, type: 3}
-  - {fileID: 236943814559229968, guid: 4ca3a1337542e6048b210b6965580d91, type: 3}
+  - {fileID: 2234577291981979126, guid: 9999c3d415f2d4a489385d6b385d1a7e, type: 3}
   hallway: {fileID: 8128138704827594993, guid: 77d92fbe996b332449bdb47d0bc895fc, type: 3}
   entranceRoom: {fileID: 3458412581401955550, guid: 5433dbb71603c69418dead419d6ec5b2, type: 3}
-  roomCount: 15
-  hallwayLength: {x: 8, y: 24}
+  roomCount: 8
+  hallwayLength: {x: 15, y: 25}
   directChance: 0.25
