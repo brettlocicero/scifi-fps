@@ -124,8 +124,17 @@ public class WeaponObject : MonoBehaviour
 
         if (Physics.Raycast(aim.position, direction, out RaycastHit hit, weapon.range))
         {
-            // target.TakeDamage(weapon.damage);
-            SpawnBulletHole(hit);
+            Debug.Log(hit.collider.gameObject.name);
+            if (hit.collider.TryGetComponent(out EnemyAI target))
+            {
+                target.TakeDamage(weapon.damage);
+            }
+            
+            else
+            {
+                SpawnBulletHole(hit);
+            }
+            
             end = hit.point;
         }
 

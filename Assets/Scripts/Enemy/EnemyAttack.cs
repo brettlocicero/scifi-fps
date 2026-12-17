@@ -1,16 +1,17 @@
 using UnityEngine;
 
-public abstract class EnemyAttack : MonoBehaviour
+public class EnemyAttack : MonoBehaviour
 {
-    [SerializeField] protected float damage = 10f;
+    [SerializeField] float damage = 10f;
     [SerializeField] float range = 2f;
     [SerializeField] float cooldown = 1f;
+    [SerializeField] bool needsLineOfSight;
 
     float nextAttackTime;
 
-    public virtual bool InRange(Transform target)
+    public bool InRange(Transform target)
     {
-        return Vector3.Distance(transform.position, target.position) <= range;
+        return Vector3.Distance(transform.position, target.position) <= range && (!needsLineOfSight || HasLineOfSight(target));
     }
 
     public void TryAttack(Transform target)
@@ -18,9 +19,15 @@ public abstract class EnemyAttack : MonoBehaviour
         if (Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + cooldown;
-            Attack(target);
+            // target.GetComponent<Health>().TakeDamage(damage);
         }
     }
 
-    protected abstract void Attack(Transform target);
+    bool HasLineOfSight(Transform target)
+    {
+        Vector3 eye = transform.position + Vector3.up;
+        Vector3 end = target.position + Vector3.up;
+
+        return Physics.Linecast(eye, end, out RaycastHit hit) && hit.transform == target;
+    }
 }

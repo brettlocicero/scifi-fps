@@ -4,6 +4,9 @@ using UnityEngine;
 public class EnemyAI : MonoBehaviour
 {
     [SerializeField] float turnSpeed = 8f;
+    [SerializeField] int maxHealth = 100;
+
+    int health;
 
     EnemyMovement movement;
     EnemyAttack attack;
@@ -14,6 +17,8 @@ public class EnemyAI : MonoBehaviour
         movement = GetComponent<EnemyMovement>();
         attack = GetComponent<EnemyAttack>();
         target = FindAnyObjectByType<PlayerController>().transform;
+
+        health = maxHealth;
     }
 
     void Update()
@@ -37,5 +42,18 @@ public class EnemyAI : MonoBehaviour
         Quaternion rotation = Quaternion.LookRotation(direction);
 
         transform.rotation = Quaternion.Slerp(transform.rotation, rotation, turnSpeed * Time.deltaTime);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+
+        if (health <= 0)
+            Die();
+    }
+
+    void Die()
+    {
+        Destroy(gameObject);
     }
 }

@@ -5,7 +5,7 @@ public class WeaponSO : ScriptableObject
 {
     [Header("Settings")]
     public bool automatic = true;
-    public float damage = 25f;
+    public int damage = 25;
     public float fireRate = 1f;
     public float range = 100f;
 

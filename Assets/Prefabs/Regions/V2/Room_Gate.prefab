@@ -139,6 +139,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomObject
   sockets:
   - {fileID: 8708785058897205226}
+  enemySpawns: []
+  enemyPrefabs: []
 --- !u!64 &6985248667046177453
 MeshCollider:
   m_ObjectHideFlags: 0
