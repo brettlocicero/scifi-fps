@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32f535dece9aa594b9511e7e4fa78005, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
-  automatic: 1
+  automatic: 0
   damage: 25
-  fireRate: 0.4
+  fireRate: 0.2
   range: 100
   maxAmmo: 16
   reloadTime: 1.5

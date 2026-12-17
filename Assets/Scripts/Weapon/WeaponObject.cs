@@ -15,6 +15,7 @@ public class WeaponObject : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] ParticleSystem fireParticles;
+    [SerializeField] Light muzzleFlashLight;
     [SerializeField] GameObject bulletHole;
 
     [Header("Reload")]
@@ -160,12 +161,26 @@ public class WeaponObject : MonoBehaviour
 
         animation.Play(weapon.attackAnimation.name);
         if (fireParticles) fireParticles.Play();
+        if (muzzleFlashLight) PlayFlash();
 
         if (weapon.attackSound)
         {
             audioSource.pitch = Random.Range(0.95f, 1.05f);
             audioSource.PlayOneShot(weapon.attackSound);
         }
+    }
+
+    void PlayFlash()
+    {
+        muzzleFlashLight.enabled = true;
+
+        CancelInvoke(nameof(HideFlash));
+        Invoke(nameof(HideFlash), 0.08f);
+    }
+
+    void HideFlash()
+    {
+        muzzleFlashLight.enabled = false;
     }
 
     void SpawnBulletHole(RaycastHit hit)
