@@ -95,9 +95,9 @@ public class RegionSO : ScriptableObject
 
         else
         {
-            Destroy(room.gameObject);
+            DestroyImmediate(room.gameObject);
 
-            if (hall) Destroy(hall.gameObject);
+            if (hall) DestroyImmediate(hall.gameObject);
         }
 
         return fits;

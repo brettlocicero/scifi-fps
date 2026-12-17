@@ -143,6 +143,8 @@ MonoBehaviour:
   sockets:
   - {fileID: 8718084704969976384}
   - {fileID: 7885342860562069514}
+  enemySpawns: []
+  enemyPrefabs: []
 --- !u!64 &8251363400300780405
 MeshCollider:
   m_ObjectHideFlags: 0

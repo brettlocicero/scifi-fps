@@ -11,6 +11,7 @@ public class WeaponObject : MonoBehaviour
     [SerializeField] Transform muzzle;
     [SerializeField] Animator animator;
     [SerializeField] Animation animation;
+    [SerializeField] CrosshairUI crosshair;
 
     [Header("VFX")]
     [SerializeField] ParticleSystem fireParticles;
@@ -139,7 +140,8 @@ public class WeaponObject : MonoBehaviour
         }
 
         playerController.AddRecoil(new Vector2(Random.Range(-0.5f, 0.5f), 1f) * weapon.recoil);
-
+        crosshair.Kick(weapon.recoil);
+        
         PlayTracer(end);
         PlayFireVFX();
         UpdateAmmoText();
