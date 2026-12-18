@@ -40,9 +40,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 742601486256521827}
+  - component: {fileID: 3458412581401955550}
   - component: {fileID: 789270669562907200}
   - component: {fileID: 8815924582814571969}
-  - component: {fileID: 3458412581401955550}
   - component: {fileID: 6985248667046177453}
   m_Layer: 0
   m_Name: Room_Gate
@@ -67,6 +67,20 @@ Transform:
   - {fileID: 8708785058897205226}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3458412581401955550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331522322681898084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
+  enemyPrefabs: []
+  enemyCount: {x: 2, y: 5}
 --- !u!33 &789270669562907200
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -125,22 +139,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3458412581401955550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331522322681898084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
-  sockets:
-  - {fileID: 8708785058897205226}
-  enemySpawns: []
-  enemyPrefabs: []
 --- !u!64 &6985248667046177453
 MeshCollider:
   m_ObjectHideFlags: 0

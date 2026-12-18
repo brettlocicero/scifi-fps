@@ -40,9 +40,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7872050884508741574}
+  - component: {fileID: 8035257958496642117}
   - component: {fileID: 92781306988765351}
   - component: {fileID: 8706304818073296281}
-  - component: {fileID: 8035257958496642117}
   - component: {fileID: 500384817381627653}
   - component: {fileID: 2755700054091737249}
   m_Layer: 0
@@ -71,6 +71,21 @@ Transform:
   - {fileID: 8186336367237506636}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8035257958496642117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2544064227962490989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
+  enemyPrefabs:
+  - {fileID: 7586212695939616072, guid: b0fa5de342ab4d645bb001ba588eb104, type: 3}
+  enemyCount: {x: 2, y: 5}
 --- !u!33 &92781306988765351
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -129,26 +144,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8035257958496642117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2544064227962490989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63a8cad8afa681943bb510f3bd5e8ec7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomObject
-  sockets:
-  - {fileID: 1984507129264873779}
-  - {fileID: 2173432741453833951}
-  enemySpawns:
-  - {fileID: 8005173163925390800}
-  - {fileID: 8186336367237506636}
-  enemyPrefabs:
-  - {fileID: 7586212695939616072, guid: b0fa5de342ab4d645bb001ba588eb104, type: 3}
 --- !u!64 &500384817381627653
 MeshCollider:
   m_ObjectHideFlags: 0

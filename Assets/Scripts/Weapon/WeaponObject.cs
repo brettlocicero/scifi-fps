@@ -126,7 +126,6 @@ public class WeaponObject : MonoBehaviour
 
         if (Physics.Raycast(aim.position, direction, out RaycastHit hit, weapon.range))
         {
-            Debug.Log(hit.collider.gameObject.name);
             if (hit.collider.TryGetComponent(out EnemyAI target))
             {
                 target.TakeDamage(weapon.damage);
